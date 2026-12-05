@@ -1,7 +1,7 @@
 {
-  "model": "gemini-3.5-live-translate-preview",
+  "model": "gemini-4-live-translate",
   "source": "https://ai.google.dev/gemini-api/docs/live-api/live-translate#supported-languages",
-  "verifiedOn": "2026-10-03",
+  "verifiedOn": "2026-12-04",
   "languages": [
     {
       "code": "af",
