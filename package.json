@@ -19,7 +19,7 @@
     "wt": "node scripts/worktree/wt.mjs"
   },
   "devDependencies": {
-    "@playwright/test": "1.65.1",
+    "@playwright/test": "1.65.2",
     "prettier": "3.10.1"
   }
 }
