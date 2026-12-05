@@ -1,5 +1,17 @@
 # Website validation
 
+## Audivoya 0.3.0 privacy and guide sync (December 5, 2026)
+
+Phase A sync with the Audivoya 0.3.0 release candidate, before store submission. Privacy page: new **Dubbed voice** section (Gemini imitates the original speaker's voice by default, no voice choice yet, no audio, voice sample or voice profile saved, link to the Google Gemini API terms); closing the sync window ends only the delayed view while capture, transmission to Google and charges continue; the paragraph on data stored by website hostname (per-site sync-window preferences, caption position, locally saved diagnostics); exports as WebVTT, SRT or Markdown with Download. "Last updated" moved to December 5, 2026 and the sections were renumbered. Guide, home and FAQ: model `gemini-4-live-translate`, sync delay default 3 seconds with a 0 to 10 second range, the **Get a Gemini API key in Google AI Studio** link, the new status labels (Connecting…, Dubbing, Monitoring, Reconnecting…, Stopped) and the renamed caption export. Version-specific behavior is labeled "Version 0.3.0 and later"; the language catalog `src/languages.json` now matches the extension (model and `verifiedOn` December 4, 2026; same 78 languages).
+
+Extension reference: privacy text from `origin/develop` at `cdf5b92` (#64, with #62 `4c73bd6`; `apps/extension/privacy.html` is unchanged since that commit); release notes `docs/release/RELEASE-0.3.0.md` and `docs/release/chrome-store/languages.json` from `origin/release/0.3.0` at `8c2e92f`. The previous live baseline is the 0.2.16 text this site was written for.
+
+Captures: NOT updated in this PR. The popup and sync window changed, and captures follow in a separate PR from the final 0.3.0 release build. Until then the guide images still show 0.2.16. Store listing check: NOT RUN (Phase A makes no availability claim). `site.config.mjs` is untouched.
+
+Local checks: `npm run check` verifies 19 public files (build, link, CSP, claim and secret checks, Prettier, agents check) and `npm run test:e2e` passes 10 of 10 desktop and mobile cases. `capture-preview` PNGs of the privacy, guide and home pages were reviewed (no clipping, overflow or missing images).
+
+Version and availability claims stay at 0.2.16 until the 0.3.0 listings are verified. This change must be live before the extension `release/0.3.0` PR merges (store submission). It proves neither translation quality nor latency; the release makes no latency or quality claim.
+
 ## Tooling and action pin refresh (December 5, 2026)
 
 No public page content changed. Tooling updates: `@playwright/test` 1.63.0 to 1.65.1 and `prettier` 3.9.9 to 3.10.1 (Prettier reformatted no files), and the GitHub Actions pins `actions/setup-node` v4 to v7.0.0, `actions/configure-pages` v5 to v6.0.0 and `actions/upload-pages-artifact` v4 to v5.0.0, each pinned to the verified tag commit SHA. Extension reference: Playwright 1.65.1 and Prettier 3.10.1 match the extension's matching dependency batch; the extension's Playwright pin still reads 1.64.0 on `develop` until that batch merges.
