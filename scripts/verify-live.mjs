@@ -65,6 +65,15 @@ try {
         ),
         'Horizontal overflow: ' + route,
       );
+      // Lazy images load only near the viewport: scroll the whole page in
+      // steps (as a reader does) instead of jumping straight to the footer.
+      await page.evaluate(async () => {
+        const step = Math.max(innerHeight / 2, 200);
+        for (let y = 0; y <= document.body.scrollHeight; y += step) {
+          scrollTo(0, y);
+          await new Promise((resolve) => setTimeout(resolve, 80));
+        }
+      });
       await page.locator('footer').scrollIntoViewIfNeeded();
       await page.waitForFunction(() =>
         [...document.images].every(
