@@ -1,8 +1,8 @@
 {
-  "captured": "2026-10-07",
-  "extension": "0.2.16",
+  "captured": "2026-12-05",
+  "extension": "0.3.0",
   "name": "Audivoya - AI Dubbing & Captions",
-  "browser": "153.0.8010.12",
+  "browser": "159.0.8154.6",
   "mode": "Real installed extension action popup, cropped to its visible viewport, and the real sync viewer opened with Start with sync window in Audio monitor; owned generated page, setup only; no API key or provider requests",
   "files": [
     "extension-setup.png",
