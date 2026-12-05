@@ -1,5 +1,13 @@
 # Website validation
 
+## Tooling and action pin refresh (December 5, 2026)
+
+No public page content changed. Tooling updates: `@playwright/test` 1.63.0 to 1.65.1 and `prettier` 3.9.9 to 3.10.1 (Prettier reformatted no files), and the GitHub Actions pins `actions/setup-node` v4 to v7.0.0, `actions/configure-pages` v5 to v6.0.0 and `actions/upload-pages-artifact` v4 to v5.0.0, each pinned to the verified tag commit SHA. Extension reference: Playwright 1.65.1 and Prettier 3.10.1 match the extension's matching dependency batch; the extension's Playwright pin still reads 1.64.0 on `develop` until that batch merges.
+
+Local `npm ci`, `npm run check` (19 public files; build, link/CSP/secret checks, Prettier, agents check), `npm audit --audit-level=high` (0 vulnerabilities), `npm test` and `npm run test:e2e` (10 desktop/mobile cases) pass. Capture smoke: NOT RUN (no extension build at hand).
+
+This does not prove the updated actions behave identically in the Pages workflow; the `verify` job and the first deploy do.
+
 ## Microsoft Edge Add-ons launch (October 12, 2026)
 
 Verified the publisher's Microsoft Edge Add-ons URL resolves to the canonical `microsoftedge.microsoft.com/addons` listing for **Audivoya - AI Dubbing & Captions** (`ijcfkaioapolmcgmkhgaadhchiakhkeb`), returns HTTP 200, and is publicly available for desktop Edge. Home, setup guide, install section, FAQ, support copy, social sharing card and search metadata now identify version 0.2.16 as available for both desktop Chrome and Microsoft Edge and link directly to both verified listings.
